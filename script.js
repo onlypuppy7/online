@@ -133,7 +133,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
   });
 });
 
-var audio = new Audio('https://cdn.onlypuppy7.online/music.m4a');
+var audio = new Audio('https://cdn.onlypuppy7.org/music.m4a');
 function enterButtonClicked() {
   audio.play();
 };

@@ -69,7 +69,7 @@ button:hover {
 <canvas id="gameCanvas"></canvas>
 <div id="hud">Score: <span id="score">0</span></div>
 <div id="ammo">Ammo: <span id="ammoCount">10</span></div>
-<img id="crosshair" src="https://cdn.onlypuppy7.online/shellshockers2/crosshair.png" alt="Crosshair">
+<img id="crosshair" src="https://cdn.onlypuppy7.org/shellshockers2/crosshair.png" alt="Crosshair">
 <div id="menu" style="display:none;">
   <h1>Shell Shockers 2</h1>
   <h3>Built by onlypuppy7</h3>
@@ -77,7 +77,7 @@ button:hover {
   <button id="instructionsButton">Instructions</button>
 </div>
 
-<script src="https://cdn.onlypuppy7.online/shellshockers2/three.min.js"></script>
+<script src="https://cdn.onlypuppy7.org/shellshockers2/three.min.js"></script>
 <script>
 let scene, camera, renderer, player, eggs = [], score = 0, ammo = 10;
 let moveForward = false, moveBackward = false, moveLeft = false, moveRight = false, canJump = false;
@@ -107,7 +107,7 @@ function init() {
   
   // Castle floor
   const floorGeometry = new THREE.PlaneGeometry(100, 100);
-  const floorTexture = new THREE.TextureLoader().load('https://cdn.onlypuppy7.online/shellshockers2/floor.jpg');
+  const floorTexture = new THREE.TextureLoader().load('https://cdn.onlypuppy7.org/shellshockers2/floor.jpg');
   floorTexture.wrapS = THREE.RepeatWrapping;
   floorTexture.wrapT = THREE.RepeatWrapping;
   floorTexture.repeat.set(10, 10);
@@ -139,7 +139,7 @@ function init() {
 
 function createWall(x, y, z, width, height, depth) {
   const wallGeometry = new THREE.BoxGeometry(width, height, depth);
-  const wallTexture = new THREE.TextureLoader().load('https://cdn.onlypuppy7.online/shellshockers2/wall.jpg');
+  const wallTexture = new THREE.TextureLoader().load('https://cdn.onlypuppy7.org/shellshockers2/wall.jpg');
   wallTexture.wrapS = THREE.RepeatWrapping;
   wallTexture.wrapT = THREE.RepeatWrapping;
   wallTexture.repeat.set(width/10, height/10);
@@ -151,7 +151,7 @@ function createWall(x, y, z, width, height, depth) {
 
 function createTower(x, y, z) {
   const towerGeometry = new THREE.CylinderGeometry(5, 5, 20, 32);
-  const towerTexture = new THREE.TextureLoader().load('https://cdn.onlypuppy7.online/shellshockers2/tower.webp');
+  const towerTexture = new THREE.TextureLoader().load('https://cdn.onlypuppy7.org/shellshockers2/tower.webp');
   towerTexture.wrapS = THREE.RepeatWrapping;
   towerTexture.wrapT = THREE.RepeatWrapping;
   towerTexture.repeat.set(5, 2);
@@ -163,7 +163,7 @@ function createTower(x, y, z) {
 
 function createStairs(x, y, z, width, height, depth) {
   const stairGeometry = new THREE.BoxGeometry(width, height, depth);
-  const stairTexture = new THREE.TextureLoader().load('https://cdn.onlypuppy7.online/shellshockers2/stair.jpeg');
+  const stairTexture = new THREE.TextureLoader().load('https://cdn.onlypuppy7.org/shellshockers2/stair.jpeg');
   stairTexture.wrapS = THREE.RepeatWrapping;
   stairTexture.wrapT = THREE.RepeatWrapping;
   stairTexture.repeat.set(width/5, height/5);
@@ -174,7 +174,7 @@ function createStairs(x, y, z, width, height, depth) {
 }
 
 function createEgg() {
-  const eggTexture = new THREE.TextureLoader().load('https://cdn.onlypuppy7.online/shellshockers2/egg.png');
+  const eggTexture = new THREE.TextureLoader().load('https://cdn.onlypuppy7.org/shellshockers2/egg.png');
   const eggMaterial = new THREE.SpriteMaterial({map: eggTexture});
   const egg = new THREE.Sprite(eggMaterial);
   egg.scale.set(1, 1.5, 1);
