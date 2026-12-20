@@ -91,7 +91,7 @@ header, main, footer {
 }
 
 .site-brand .site-logo {
-  height: 4.5rem;
+  height: 9rem;
 }
 
 .main-menu {
@@ -138,15 +138,10 @@ header, main, footer {
 
 .callout-card {
   margin: 0 0 2rem;
-  padding: 16px 18px;
-  border: 1px solid #ef6d3d;
-  border-radius: 5px;
-  background: rgba(239, 109, 61, .12);
 }
 
 .callout-card h3 {
-  margin: 0 0 .8rem;
-  color: #fff;
+  margin: 0 0 1rem;
 }
 
 .callout-card p {
