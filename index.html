@@ -14,7 +14,7 @@
     <meta name="twitter:card" content="summary">
     <link rel="icon" href="favicon.ico">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=2">
     <script src="script.js" defer></script>
   </head>
   <body>
@@ -32,8 +32,10 @@
 
     <div id="textStuff">
       <header id="header">
-        <img class="site-logo" src="logo.png" alt="">
-        <h1>onlypuppy7's homepage</h1>
+        <div class="site-brand">
+          <img class="site-logo" src="logo.png" alt="">
+          <h1>onlypuppy7's homepage</h1>
+        </div>
 
         <nav aria-label="Main navigation">
           <ul class="main-menu">
@@ -41,6 +43,7 @@
             <li><a href="#projects">projects</a></li>
             <li><a href="#contact">contact</a></li>
             <li><a href="#money">money</a></li>
+            <li><a href="#store">store</a></li>
             <li><a href="#spinningrat">spinningrat</a></li>
           </ul>
         </nav>
@@ -50,6 +53,15 @@
 
         <div id="home" class="content-region">
           <h2>Home?</h2>
+          <div class="callout-card">
+            <h3>Now taking programming requests</h3>
+            <p>
+              Discord bots (code + hosting), Shell Shockers scripts (non-hack, non-infringing), Super Tank Rumble tools, and TI-Nspire programming. Quoted by scope + length of maintenance.
+            </p>
+            <p>
+              <a class="cta-link" href="#money">See services &amp; rules &rarr;</a>
+            </p>
+          </div>
           <p>
             I'm onlypuppy7. I don't do that much interesting stuff, unless you for some reason are also weird and like stupid calculator games and stupid browser games.
           </p>
@@ -113,6 +125,9 @@
               <a href="https://monopoly.onlypuppy7.org/" target="_blank" rel="noopener noreferrer">Monopoly Deal Online</a> - Play Monopoly Deal in the browser.
             </li>
             <li>
+              <a href="https://rumble.onlypuppy7.org/html/users/v4t6plwq" target="_blank" rel="noopener noreferrer">Super Tank Rumble Viewer</a> - Example profile page (onlypuppy7).
+            </li>
+            <li>
               <a href="oldhome.html">Old Homepage</a> - The previous version of this site.
             </li>
           </ul>
@@ -137,15 +152,66 @@
         </div>
 
         <div id="money" class="content-region">
-          <h2>Donations?</h2>
+          <h2>Money?</h2>
           <p>
-            If you want to give me money, I won't stop you.
+            If you want to give me money, I won't stop you. I also take paid programming requests if you've got something too specific or inane for me to build for free.
           </p>
+
+          <h3>Services</h3>
+          <ul>
+            <li><strong>Discord bots</strong> - Custom bots (code only, or code + hosting).</li>
+            <li>
+              <strong>Shell Shockers scripts</strong> - Custom tooling and scripts.
+              <ul>
+                <li>Nothing infringing allowed.</li>
+              </ul>
+            </li>
+            <li><strong>Super Tank Rumble</strong> - Tools, utilities, and scripts.</li>
+            <li><strong>TI-Nspire</strong> - Custom programs and ports.</li>
+          </ul>
+
+          <h3>How pricing works</h3>
+          <p>
+            Quoted by <strong>scope + length of maintenance</strong>. You pay a base price for the work itself, plus an optional ongoing fee if you want maintenance, updates, or hosting/uptime guarantees.
+          </p>
+
+          <h3>Rules</h3>
+          <ul>
+            <li>Scope can be large, just nothing infringing.</li>
+          </ul>
+
+          <h3>How to request</h3>
+          <p>
+            DM <strong>@onlypuppy7</strong> on Discord with the scope of what you want and how long you want it maintained.
+          </p>
+
+          <h3>Existing stuff &amp; store</h3>
           <ul>
             <li>
               <a href="https://onlypuppy7b7t.tebex.io/package/6513895" target="_blank" rel="noopener noreferrer">HSBC Script</a> - Basic thing that unlocks your FPS in Shell. The store has "other" things too.
             </li>
+            <li>
+              <a href="#store">Store (work in progress)</a> - Future home for standalone stuff.
+            </li>
           </ul>
+        </div>
+
+        <div id="store" class="content-region">
+          <h2>Store?</h2>
+          <p>
+            Placeholder home for a proper store later. For now, here's what's already up.
+          </p>
+          <div class="store-grid">
+            <article class="store-card">
+              <h3>HSBC Script</h3>
+              <p>Basic thing that unlocks your FPS in Shell. Hosted on Tebex.</p>
+              <a href="https://onlypuppy7b7t.tebex.io/package/6513895" target="_blank" rel="noopener noreferrer">View on Tebex &rarr;</a>
+            </article>
+            <article class="store-card store-card-placeholder">
+              <h3>More coming later</h3>
+              <p>Got a custom request in the meantime? Check the <a href="#money">money</a> page.</p>
+            </article>
+          </div>
         </div>
 
         <div id="spinningrat" class="content-region">
