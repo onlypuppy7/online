@@ -1,192 +1,199 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
-    <!-- Page setup -->
     <meta charset="utf-8">
     <title>onlypuppy7's homepage</title>
     <meta name="description" content="yeah, this IS onlypuppy7's homepage">
     <meta name="author" content="onlypuppy7">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/>
-    <link rel="icon" type="image/png" href="favicon.ico">
-  
-    <!-- Stylesheets -->
-    <!-- Reset default styles and add support for google fonts -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css" rel="stylesheet" type="text/css" />
-    <link href="http://fonts.googleapis.com/css?family=Roboto" rel="stylesheet" type="text/css" />
-   
-    <!-- Custom styles -->
-    <link href="style.css" rel="stylesheet" type="text/css" />
-
-    <!-- jQuery -->
-    <script src="https://code.jquery.com/jquery-3.4.1.min.js" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script>    
-
-    <!-- Want to add Bootstrap? -->
-    <!-- Visit: https://getbootstrap.com/docs/4.3/getting-started/introduction/ -->
-    
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta property="og:title" content="onlypuppy7's homepage">
+    <meta property="og:description" content="yeah, this IS onlypuppy7's homepage">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://onlypuppy7.org/">
+    <meta property="og:image" content="https://onlypuppy7.org/logo.png">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="favicon.ico">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
   </head>
-  
   <body>
-    <div id="overlay">
-      <h1>𝓬𝓵𝓲𝓬𝓴 𝓽𝓸 𝓮𝓷𝓽𝓮𝓻</h1>
-      <button id="enterButton" onclick="enterButtonClicked()">🔊 Enter with ✨𝓶𝓾𝓼𝓲𝓬✨</button>
-    </div>
+    <dialog id="welcome" aria-labelledby="welcome-title" aria-describedby="welcome-description">
+      <h2 id="welcome-title">Welcome?</h2>
+      <p id="welcome-description">There's background music, if you want it.</p>
+      <div class="entry-actions">
+        <button id="enter-with-music" class="primary-button" type="button">Enter with music <span aria-hidden="true">&rarr;</span></button>
+        <button id="enter-silently" type="button">Enter without music <span aria-hidden="true">&rarr;</span></button>
+      </div>
+    </dialog>
 
-    <img id="dvd" src="https://cdn.onlypuppy7.org/onlypuppy7_transparent_cropped_red.png">
+    <audio id="music" src="https://cdn.onlypuppy7.org/music.m4a" preload="auto"></audio>
+    <img id="dvd" src="https://cdn.onlypuppy7.org/onlypuppy7_transparent_cropped_red.png" alt="" aria-hidden="true">
 
     <div id="textStuff">
       <header id="header">
-        <img src="logo.png" style="height: 6em;">
+        <img class="site-logo" src="logo.png" alt="">
         <h1>onlypuppy7's homepage</h1>
-        
-        <!-- Menu link fragment #id should match a div id. Example: <a href="#home"> links to <div id="home"></div>  -->
-        <ul class="main-menu">
-          <li><a href="#home">home</a></li>
-          <li><a href="#projects">projects</a></li>
-          <li><a href="#things">things</a></li>
-          <li><a href="#contact">contact</a></li>
-          <li><a href="#money">money</a></li>
-          <li><a href="#spinningrat">spinningrat</a></li>
-        </ul>                 
+
+        <nav aria-label="Main navigation">
+          <ul class="main-menu">
+            <li><a href="#home">home</a></li>
+            <li><a href="#projects">projects</a></li>
+            <li><a href="#contact">contact</a></li>
+            <li><a href="#money">money</a></li>
+            <li><a href="#spinningrat">spinningrat</a></li>
+          </ul>
+        </nav>
       </header>
-    
-      <div id="container">
-        <div class="inner">
-          <div id="content"> 
-            
-            <div id="home" class="content-region hide">
-              <h2>Home?</h2>
-              <p>
-                I'm onlypuppy7. I don't do that much interesting stuff, unless you for some reason are also weird and like stupid calculator games and stupid browser games.
-              </p>
-              <p>
-                <a href="https://forum.onlypuppy7.org/" target="_blank" rel="noopener noreferrer">
-                  Check out my forum where I occasionally post updates and random thoughts: forum.onlypuppy7.org
-                </a>
-              </p>
-            </div>
-            
-            <div id="projects" class="content-region hide">
-              <h2>Projects?</h2>
-              <p>
-                Some of the projects I work(ed) on:
-              </p>
-              <ul>
-                <li>
-                  <a href="https://legacyshell.com/" target="_blank" rel="noopener noreferrer">
-                    LegacyShell
-                  </a> - A cutting-edge Shell Shockers private server.
-                </li>
-                <li>
-                  <a href="https://github.com/onlypuppy7/nSMM" target="_blank" rel="noopener noreferrer">
-                    nSMM
-                  </a> - A surprisingly powerful Mario Maker clone for TI-Nspire.
-                </li>
-              </ul>
-            </div>
-            
-            <div id="things" class="content-region hide">
-              <h2>Things?</h2>
-              <p>
-                Some "things" which I host for some reason:
-              </p>
-              <ul>
-                <li>
-                  <a href="https://map.onlypuppy7.org/new" target="_blank" rel="noopener noreferrer">
-                    Shell Shockers Map Editor
-                  </a> - Just a mirror of the files online.
-                </li>
-                <li>
-                  <a href="https://reddit.onlypuppy7.org/" target="_blank" rel="noopener noreferrer">
-                    RedLib
-                  </a> - Free Reddit Proxy (hardly maintained).
-                </li>
-              </ul>
-            </div>
-            
-            <div id="contact" class="content-region hide">
-              <h2>Contact?</h2>
-              <p>
-                Here's a brief list of places of contact so you can find weird things I've said or done.<br>
-                <br>
-                Discord: @onlypuppy7<br>
-                <a href="https://github.com/onlypuppy7">GitHub</a><br>
-                <a href="https://www.youtube.com/@onlypuppy7">YouTube</a><br>
-                <a href="https://forum.onlypuppy7.org/memberlist.php?mode=viewprofile&u=2&sid=42510a7c10818792d5d2ddd56ca40da3">Forum Profile</a><br>
-                <a href="https://guide.ticalc.org/archives/files/authors/117/11766.html">TiCalc</a><br>
-                <a href="https://nsmbhd.net/profile/3211-onlypuppy7/">NSMBHD</a><br>
-                <a href="https://x.com/onlypuppy7">X</a><br>
-                <a href="https://www.reddit.com/user/onlypuppy7/">Reddit</a><br>
-              </p>
-            </div>
-            
-            <div id="money" class="content-region hide">
-              <h2>Donations?</h2>
-              <p>
-                If you want to give me money, I won't stop you.
-              </p>
-              <ul>
-                <li>
-                  <a href="https://onlypuppy7b7t.tebex.io/package/6513895" target="_blank" rel="noopener noreferrer">
-                    HSBC Script
-                  </a> - Basic thing that unlocks your FPS in Shell. The store has "other" things too.
-                </li>
-                <li>
-                  <a href="https://buymeacoffee.com/onlypuppy7/" target="_blank" rel="noopener noreferrer">
-                    BuyMeACoffee
-                  </a> - Nyeh.
-                </li>
-              </ul>
-            </div>
-            
-            <div id="spinningrat" class="content-region hide">
-              <h2>Spinning Rat.</h2>
-              <p>
-                <img src="rat-spinning.gif" style="height: 6em;">
 
-                <a href="#spinningrats">+More rats</a>
-              </p>
-            </div>
-            
-            <div id="spinningrats" class="content-region hide">
-              <h2>Spinning Rats.</h2>
-              <p>
-                <img src="rat-spinning.gif" style="height: 6em;">
-                <img src="rat-spinning.gif" style="height: 6em;">
-                <img src="rat-spinning.gif" style="height: 6em;">
+      <main id="content">
 
-                <a href="#morespinningrats">+More rats</a>
-              </p>
-            </div>
-            
-            <div id="morespinningrats" class="content-region hide">
-              <h2>More Spinning Rats.</h2>
-              <p>
-                <img src="rat-spinning.gif" style="height: 6em;">
-                <img src="rat-spinning.gif" style="height: 6em;">
-                <img src="rat-spinning.gif" style="height: 6em;">
-                <img src="rat-spinning.gif" style="height: 6em;">
-                <img src="rat-spinning.gif" style="height: 6em;">
-                <img src="rat-spinning.gif" style="height: 6em;">
-                <img src="rat-spinning.gif" style="height: 6em;">
-                <img src="rat-spinning.gif" style="height: 6em;">
-              </p>
-            </div>
-            
-          </div>
+        <div id="home" class="content-region">
+          <h2>Home?</h2>
+          <p>
+            I'm onlypuppy7. I don't do that much interesting stuff, unless you for some reason are also weird and like stupid calculator games and stupid browser games.
+          </p>
+          <p>
+            <a href="https://forum.onlypuppy7.org/" target="_blank" rel="noopener noreferrer">Check out my forum where I occasionally post updates and random thoughts: forum.onlypuppy7.org</a>
+          </p>
         </div>
-      </div>
 
-      <footer>  
-        <a href="https://forum.onlypuppy7.org/" target="_blank" rel="noopener noreferrer">
-          Forum
-        </a>|
-        <a href="https://legacyshell.com/" target="_blank" rel="noopener noreferrer">
-          LegacyShell
-        </a>
+        <div id="projects" class="content-region">
+          <h2>Projects?</h2>
+          <p>
+            Some of the projects I work(ed) on:
+          </p>
+          <ul>
+            <li>
+              <a href="https://legacyshell.com/" target="_blank" rel="noopener noreferrer">LegacyShell</a> - A cutting-edge Shell Shockers private server.
+            </li>
+            <li>
+              <a href="https://nsmm.onlypuppy7.org/" target="_blank" rel="noopener noreferrer">nSMM</a> - A surprisingly powerful Mario Maker clone for TI-Nspire. (<a href="https://github.com/onlypuppy7/nSMM" target="_blank" rel="noopener noreferrer">GitHub</a>)
+            </li>
+            <li>
+              <a href="https://github.com/onlypuppy7/ShellShockersArchive" target="_blank" rel="noopener noreferrer">ShellShockersArchive</a> - An archive of Shell Shockers stuff.
+            </li>
+          </ul>
+          <h3>npm packages</h3>
+          <ul>
+            <li>
+              <a href="https://www.npmjs.com/package/puppyperpetual" target="_blank" rel="noopener noreferrer">puppyperpetual</a> - Run stuff FOREVER! PERPETUALLY!
+            </li>
+            <li>
+              <a href="https://www.npmjs.com/package/puppyproxy" target="_blank" rel="noopener noreferrer">puppyproxy</a> - Node.js library for managing, scraping, and using proxies with fetch and WebSocket support.
+            </li>
+            <li>
+              <a href="https://www.npmjs.com/package/puppylog" target="_blank" rel="noopener noreferrer">puppylog</a> - Coloured logging, ported to npm.
+            </li>
+            <li>
+              <a href="https://www.npmjs.com/package/puppymisc" target="_blank" rel="noopener noreferrer">puppymisc</a> - Small miscellaneous Node.js utilities for timestamps, file metadata, and async helpers.
+            </li>
+            <li>
+              <a href="https://www.npmjs.com/package/puppywebhook" target="_blank" rel="noopener noreferrer">puppywebhook</a> - Queued, rate-safe Discord webhook logger with automatic chunking.
+            </li>
+            <li>
+              <a href="https://www.npmjs.com/package/puppyscrambled" target="_blank" rel="noopener noreferrer">puppyscrambled</a> - Random generation and scrambling utilities for usernames, emails, headers, and strings.
+            </li>
+            <li>
+              <a href="https://www.npmjs.com/package/puppyid" target="_blank" rel="noopener noreferrer">puppyid</a> - Lightweight utility for generating unique process and random IDs in Node.js.
+            </li>
+            <li>
+              <a href="https://www.npmjs.com/package/puppyconfig" target="_blank" rel="noopener noreferrer">puppyconfig</a> - Simple JSON-backed configuration manager with optional logging.
+            </li>
+          </ul>
+          <h3>Hosted things</h3>
+          <p>
+            Some "things" which I host for some reason:
+          </p>
+          <ul>
+            <li>
+              <a href="https://map.onlypuppy7.org/new" target="_blank" rel="noopener noreferrer">Shell Shockers Map Editor</a> - Just a mirror of the files online.
+            </li>
+            <li>
+              <a href="https://monopoly.onlypuppy7.org/" target="_blank" rel="noopener noreferrer">Monopoly Deal Online</a> - Play Monopoly Deal in the browser.
+            </li>
+            <li>
+              <a href="oldhome.html">Old Homepage</a> - The previous version of this site.
+            </li>
+          </ul>
+        </div>
+
+        <div id="contact" class="content-region">
+          <h2>Contact?</h2>
+          <p>
+            Here's a brief list of places of contact so you can find weird things I've said or done.<br>
+            <br>
+            Discord: @onlypuppy7<br>
+            <a href="https://github.com/onlypuppy7" target="_blank" rel="noopener noreferrer">GitHub</a><br>
+            <a href="https://www.npmjs.com/~onlypuppy7" target="_blank" rel="noopener noreferrer">npm</a><br>
+            <a href="https://greasyfork.org/en/users/1083183-onlypuppy7" target="_blank" rel="noopener noreferrer">Greasy Fork</a><br>
+            <a href="https://www.youtube.com/@onlypuppy7" target="_blank" rel="noopener noreferrer">YouTube</a><br>
+            <a href="https://forum.onlypuppy7.org/memberlist.php?mode=viewprofile&amp;u=2" target="_blank" rel="noopener noreferrer">Forum Profile</a><br>
+            <a href="https://guide.ticalc.org/archives/files/authors/117/11766.html" target="_blank" rel="noopener noreferrer">TiCalc</a><br>
+            <a href="https://nsmbhd.net/profile/3211-onlypuppy7/" target="_blank" rel="noopener noreferrer">NSMBHD</a><br>
+            <a href="https://x.com/onlypuppy7" target="_blank" rel="noopener noreferrer">X</a><br>
+            <a href="https://www.reddit.com/user/onlypuppy7/" target="_blank" rel="noopener noreferrer">Reddit</a><br>
+          </p>
+        </div>
+
+        <div id="money" class="content-region">
+          <h2>Donations?</h2>
+          <p>
+            If you want to give me money, I won't stop you.
+          </p>
+          <ul>
+            <li>
+              <a href="https://onlypuppy7b7t.tebex.io/package/6513895" target="_blank" rel="noopener noreferrer">HSBC Script</a> - Basic thing that unlocks your FPS in Shell. The store has "other" things too.
+            </li>
+          </ul>
+        </div>
+
+        <div id="spinningrat" class="content-region">
+          <h2>Spinning Rat.</h2>
+          <p>
+            <img class="rat" src="rat-spinning.gif" alt="Spinning rat">
+
+            <a href="#spinningrats">+More rats</a>
+          </p>
+        </div>
+
+        <div id="spinningrats" class="content-region">
+          <h2>Spinning Rats.</h2>
+          <p>
+            <img class="rat" src="rat-spinning.gif" alt="Spinning rat">
+            <img class="rat" src="rat-spinning.gif" alt="Spinning rat">
+            <img class="rat" src="rat-spinning.gif" alt="Spinning rat">
+
+            <a href="#morespinningrats">+More rats</a>
+          </p>
+        </div>
+
+        <div id="morespinningrats" class="content-region">
+          <h2>More Spinning Rats.</h2>
+          <p>
+            <img class="rat" src="rat-spinning.gif" alt="Spinning rat">
+            <img class="rat" src="rat-spinning.gif" alt="Spinning rat">
+            <img class="rat" src="rat-spinning.gif" alt="Spinning rat">
+            <img class="rat" src="rat-spinning.gif" alt="Spinning rat">
+            <img class="rat" src="rat-spinning.gif" alt="Spinning rat">
+            <img class="rat" src="rat-spinning.gif" alt="Spinning rat">
+            <img class="rat" src="rat-spinning.gif" alt="Spinning rat">
+            <img class="rat" src="rat-spinning.gif" alt="Spinning rat">
+          </p>
+        </div>
+
+      </main>
+
+      <footer>
+        <a href="https://up.onlypuppy7.org/" target="_blank" rel="noopener noreferrer">Uptime</a> |
+        <a href="https://forum.onlypuppy7.org/" target="_blank" rel="noopener noreferrer">Forum</a> |
+        <a href="https://legacyshell.com/" target="_blank" rel="noopener noreferrer">LegacyShell</a>
       </footer>
-      
-      <!-- Load additional JS scripts here -->
-      <script type="text/javascript" src="script.js"></script>
+    </div>
+
+    <div id="music-controls" hidden>
+      <span id="music-status" role="status"></span>
+      <button id="music-toggle" type="button" aria-label="Music" aria-pressed="false">Music: off</button>
     </div>
   </body>
 </html>

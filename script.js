@@ -1,139 +1,144 @@
-// Wait for the document to load before running the script 
-(function ($) {
-  // We use some Javascript and the URL #fragment to hide/show different parts of the page
-  // https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#Linking_to_an_element_on_the_same_page
-  $(window).on('load hashchange', function(){
-    
-    // First hide all content regions, then show the content-region specified in the URL hash 
-    // (or if no hash URL is found, default to first menu item)
-    $('.content-region').hide();
-    
-    // Remove any active classes on the main-menu
-    $('.main-menu a').removeClass('active');
-    var region = location.hash.toString() || $('.main-menu a:first').attr('href');
-    
-    // Now show the region specified in the URL hash
-    $(region).show();
-    
-    // Highlight the menu link associated with this region by adding the .active CSS class
-    $('.main-menu a[href="'+ region +'"]').addClass('active'); 
+const sections = Array.from(document.querySelectorAll('.content-region'));
+const menuLinks = document.querySelectorAll('.main-menu a');
 
-    // Alternate method: Use AJAX to load the contents of an external file into a div based on URL fragment
-    // This will extract the region name from URL hash, and then load [region].html into the main #content div
-    // var region = location.hash.toString() || '#first';
-    // $('#content').load(region.slice(1) + '.html')
-    
-  });
-  
-})(jQuery);
+function showSection() {
+  const section = sections.find(item => `#${item.id}` === location.hash) || sections[0];
+  const menuSection = ['spinningrats', 'morespinningrats'].includes(section.id)
+    ? 'spinningrat'
+    : section.id;
 
-//all of the above is some template junk
-
-
-function loadPagePls() {
-  const container = document.getElementById('textStuff');
-  container.classList.add('slide-in');
-  console.log("doing load page pleading")
-}
-
-document.addEventListener('DOMContentLoaded', ()=>{
-  const dvd = document.getElementById('dvd');
-  const textStuff = document.getElementById('textStuff');
-  
-  let x = 0;
-  let y = 0;
-  let dx = 2;
-  let dy = 2;
-
-  let colorIndex = 0; // Index to track color changes
-
-  function animateDVD() {
-      x += dx;
-      y += dy;
-
-      textStuff.style.marginLeft = '0px';
-      textStuff.style.marginTop = '0px';
-      textStuff.style.transform = "rotateX(0deg)";
-
-      const maxX = window.innerWidth - dvd.clientWidth;
-      const maxY = window.innerHeight - dvd.clientHeight;
-
-      if (x >= maxX || x <= 0) {
-          dx = -dx + ((Math.random()*2)-1);
-          dy = dy + ((Math.random()*2)-1);
-          changeColor();
-      }
-      if (y >= maxY || y <= 0) {
-          dx = dx + ((Math.random()*2)-1);
-          dy = -dy + ((Math.random()*2)-1);
-          changeColor();
-      }
-
-      dvd.style.left = x + 'px';
-      dvd.style.top = y + 'px';
-
-      requestAnimationFrame(animateDVD);
+  for (const item of sections) {
+    item.hidden = item !== section;
   }
 
-  function changeColor() {
-      const colors = [
-        // '#ff0000',
-        // '#00ff00',
-        // '#0000ff',
-        // '#ffff00',
-        // '#ff00ff',
-        // '#00ffff',
-        // '#800000',
-        // '#008000',
-        // '#000080',
-        // '#808000',
-        // '#800080',
-        // '#008080',
-        // '#c0c0c0',
-        // '#808080',
-        // '#800000',
-        // '#ff0000',
-        '#800080',
-        '#ff00ff',
-        // '#000080',
-        // '#0000ff',
-        // '#00ffff',
-        // '#008080',
-        // '#00ff00',
-        // '#008000',
-        // '#808000',
-        // '#ffff00',
-        // '#808080',
-        // '#ff0000',
-        // '#00ff00',
-        // '#0000ff',
-        '#ffff00',
-        '#ff00ff',
-        '#00ffff',
-        '#800000',
-        // '#008080',
-        // '#000080'
-      ];
-      // colorIndex = Math.floor(Math.random() * colors.length);
-      // dvd.style.filter = `brightness(100%) hue-rotate(${colorIndex * (360 / colors.length)}deg)`;
-      colorIndex = 0;
-      while (colorIndex <= 90) colorIndex = Math.floor(Math.random() * 36) * 10;
-      dvd.style.filter = `brightness(100%) hue-rotate(${colorIndex}deg)`;
-      textStuff.style.marginLeft = ((Math.random()*2) - 1) + '%';
-      textStuff.style.marginTop = ((Math.random()*90) - .25) + '%';
-      textStuff.style.transform = "rotateX(10deg)";
+  for (const link of menuLinks) {
+    if (link.hash === `#${menuSection}`) {
+      link.setAttribute('aria-current', 'page');
+    } else {
+      link.removeAttribute('aria-current');
     }
+  }
+}
 
+showSection();
+window.addEventListener('hashchange', showSection);
 
-  animateDVD();
+const welcome = document.getElementById('welcome');
+const music = document.getElementById('music');
+const musicControls = document.getElementById('music-controls');
+const musicToggle = document.getElementById('music-toggle');
+const musicStatus = document.getElementById('music-status');
 
-  document.getElementById('overlay').addEventListener('click', function() {
-    document.getElementById('overlay').style.display = 'none';
-    loadPagePls();
-  });
+function updateMusicButton() {
+  const playing = !music.paused;
+  musicToggle.setAttribute('aria-pressed', String(playing));
+  musicToggle.textContent = `Music: ${playing ? 'on' : 'off'}`;
+}
+
+async function playMusic() {
+  musicStatus.textContent = '';
+  try {
+    await music.play();
+  } catch (error) {
+    if (error.name !== 'AbortError') {
+      musicStatus.textContent = 'Music is unavailable. You can try again.';
+    }
+  }
+  updateMusicButton();
+}
+
+musicControls.hidden = false;
+musicToggle.addEventListener('click', () => {
+  if (music.paused) {
+    playMusic();
+  } else {
+    music.pause();
+  }
 });
 
-var audio = new Audio('https://cdn.onlypuppy7.org/music.m4a');
-function enterButtonClicked() {
-  audio.play();
-};
+music.addEventListener('play', updateMusicButton);
+music.addEventListener('pause', updateMusicButton);
+music.addEventListener('ended', updateMusicButton);
+
+function enterSite() {
+  document.getElementById('textStuff').classList.add('slide-in');
+  welcome.close();
+  document.querySelector('.main-menu [aria-current]').focus({ preventScroll: true });
+}
+
+if (typeof welcome.showModal === 'function') {
+  document.getElementById('enter-with-music').addEventListener('click', () => {
+    playMusic();
+    enterSite();
+  });
+
+  document.getElementById('enter-silently').addEventListener('click', enterSite);
+  welcome.addEventListener('cancel', event => {
+    event.preventDefault();
+    enterSite();
+  });
+
+  welcome.showModal();
+}
+
+// Keep the bouncing logo behind the page and inside the viewport.
+const dvd = document.getElementById('dvd');
+let x = 0;
+let y = 0;
+let vx = 120;
+let vy = 120;
+let maxX = 0;
+let maxY = 0;
+let previousTime = null;
+let animationFrame = null;
+
+function updateBounds() {
+  maxX = Math.max(0, window.innerWidth - dvd.offsetWidth);
+  maxY = Math.max(0, window.innerHeight - dvd.offsetHeight);
+  x = Math.min(x, maxX);
+  y = Math.min(y, maxY);
+}
+
+function animateDVD(time) {
+  const elapsed = previousTime === null ? 0 : Math.min((time - previousTime) / 1000, 0.05);
+  previousTime = time;
+  x += vx * elapsed;
+  y += vy * elapsed;
+
+  const hitX = (x <= 0 && vx < 0) || (x >= maxX && vx > 0);
+  const hitY = (y <= 0 && vy < 0) || (y >= maxY && vy > 0);
+
+  if (hitX) {
+    vx = -vx;
+    x = Math.max(0, Math.min(x, maxX));
+  }
+  if (hitY) {
+    vy = -vy;
+    y = Math.max(0, Math.min(y, maxY));
+  }
+  if (hitX || hitY) {
+    dvd.style.filter = `hue-rotate(${Math.floor(Math.random() * 360)}deg)`;
+  }
+
+  dvd.style.transform = `translate(${x}px, ${y}px)`;
+  animationFrame = requestAnimationFrame(animateDVD);
+}
+
+function updateAnimation() {
+  if (animationFrame !== null) {
+    cancelAnimationFrame(animationFrame);
+    animationFrame = null;
+  }
+  previousTime = null;
+
+  if (!document.hidden && !welcome.open) {
+    updateBounds();
+    animationFrame = requestAnimationFrame(animateDVD);
+  }
+}
+
+window.addEventListener('resize', updateBounds);
+dvd.addEventListener('load', updateBounds);
+document.addEventListener('visibilitychange', updateAnimation);
+welcome.addEventListener('close', updateAnimation);
+updateAnimation();
